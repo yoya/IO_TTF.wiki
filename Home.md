@@ -53,6 +53,14 @@ include_path に置く場合は、IO_Bit と一緒に `IO/` を置きます。
 
 規模が小さいので、設計の説明は [[機能|API]] にまとめています。
 
+# 関連ライブラリ
+
+| ライブラリ | 関係 |
+|---|---|
+| [IO_Bit](https://github.com/yoya/IO_Bit/wiki) | バイト・ビット単位で読み書きする土台のライブラリ |
+
+IO_* の全体は [IO_Bit の Wiki](https://github.com/yoya/IO_Bit/wiki) の一覧にあります。
+
 # テスト
 
 ```

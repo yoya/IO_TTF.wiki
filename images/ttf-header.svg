@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="sans-serif" font-size="12">
+  <rect width="780" height="330" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">オフセットテーブル (12 バイト) とテーブルレコード (16 バイト)</text>
+  <text x="20" y="46" fill="#666" font-size="11">1 バイト = 40 ピクセル。数字は構造の先頭からのバイト位置。整数はすべてビッグエンディアン (上位バイトが先)</text>
+  <text x="20" y="72" font-weight="bold" fill="#333">オフセットテーブル (ファイルの位置 0)</text>
+  <g stroke="#333">
+    <rect x="20"  y="80" width="160" height="44" fill="#cfe3ff"/>
+    <rect x="180" y="80" width="80"  height="44" fill="#ffe2e2"/>
+    <rect x="260" y="80" width="80"  height="44" fill="#eeeeee"/>
+    <rect x="340" y="80" width="80"  height="44" fill="#eeeeee"/>
+    <rect x="420" y="80" width="80"  height="44" fill="#eeeeee"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="100" y="100">sfntVersion</text><text x="100" y="116" font-family="monospace">00 01 00 00</text>
+    <text x="220" y="100">numTables</text><text x="220" y="116" font-family="monospace">00 0d</text>
+    <text x="300" y="100">searchRange</text><text x="300" y="116" font-family="monospace">00 80</text>
+    <text x="380" y="100" font-size="11">entrySelector</text><text x="380" y="116" font-family="monospace">00 03</text>
+    <text x="460" y="100">rangeShift</text><text x="460" y="116" font-family="monospace">00 50</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="20" y="140">0</text><text x="180" y="140">4</text><text x="260" y="140">6</text><text x="340" y="140">8</text><text x="420" y="140">10</text><text x="500" y="140">12</text>
+  </g>
+  <text x="520" y="96" fill="#333">表の数 13</text>
+  <text x="520" y="114" fill="#333">灰色の 3 つは表の数から計算できる値</text>
+  <text x="20" y="176" font-weight="bold" fill="#333">テーブルレコード (位置 12 から 16 バイトずつ、表の数だけ)</text>
+  <g stroke="#333">
+    <rect x="20"  y="184" width="160" height="44" fill="#fff6cc"/>
+    <rect x="180" y="184" width="160" height="44" fill="#eadcff"/>
+    <rect x="340" y="184" width="160" height="44" fill="#e2f2ff"/>
+    <rect x="500" y="184" width="160" height="44" fill="#e2f2ff"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="100" y="204">tag (4 文字)</text><text x="100" y="220" font-family="monospace">46 46 54 4d</text>
+    <text x="260" y="204">checkSum</text><text x="260" y="220" font-family="monospace">b3 6e 79 d4</text>
+    <text x="420" y="204">offset (ファイル先頭から)</text><text x="420" y="220" font-family="monospace">00 00 05 c0</text>
+    <text x="580" y="204">length (詰め物を除く)</text><text x="580" y="220" font-family="monospace">00 00 00 1c</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="20" y="244">0</text><text x="180" y="244">4</text><text x="340" y="244">8</text><text x="500" y="244">12</text><text x="660" y="244">16</text>
+  </g>
+  <g fill="#333">
+    <text x="20" y="276">sample.ttf の 1 つ目のレコード → タグ FFTM、チェックサム 3010361812、位置 0x5c0 = 1472、長さ 0x1c = 28</text>
+    <text x="20" y="298">IO_TTF のキー: tag、checkSum、offset、length (_table の各要素)。オフセットテーブルは表の数だけを使い、ほかは読み飛ばす</text>
+    <text x="20" y="320">searchRange = 16 × (表の数以下で最大の 2 のべき) = 128、entrySelector = log2(8) = 3、rangeShift = 16 × 13 − 128 = 80</text>
+  </g>
+</svg>

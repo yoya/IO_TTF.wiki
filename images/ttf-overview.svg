@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" width="780" height="500" font-family="sans-serif" font-size="12">
+<rect width="780" height="500" fill="#fff"/>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c33"/></marker></defs>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">TrueType フォントの全体像 (例: sample.ttf、1500 バイト、表 13 個)</text>
+<text x="20" y="60" font-weight="bold" fill="#333">テーブルディレクトリの中身 (タグの順)</text>
+<text x="470" y="60" font-weight="bold" fill="#333">ファイルの中の並び (位置の順)</text>
+<rect x="20" y="76" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="91" font-family="monospace">FFTM</text>
+<text x="90" y="91" fill="#333">位置 1472</text>
+<text x="200" y="91" fill="#333">長さ 28</text>
+<rect x="20" y="98" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="113" font-family="monospace">OS/2</text>
+<text x="90" y="113" fill="#333">位置 344</text>
+<text x="200" y="113" fill="#333">長さ 96</text>
+<rect x="20" y="120" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="135" font-family="monospace">cmap</text>
+<text x="90" y="135" fill="#333">位置 456</text>
+<text x="200" y="135" fill="#333">長さ 322</text>
+<rect x="20" y="142" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="157" font-family="monospace">cvt&#160;</text>
+<text x="90" y="157" fill="#333">位置 780</text>
+<text x="200" y="157" fill="#333">長さ 4</text>
+<rect x="20" y="164" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="179" font-family="monospace">gasp</text>
+<text x="90" y="179" fill="#333">位置 1464</text>
+<text x="200" y="179" fill="#333">長さ 8</text>
+<rect x="20" y="186" width="330" height="22" fill="#ffe2e2" stroke="#333"/>
+<text x="30" y="201" font-family="monospace">glyf</text>
+<text x="90" y="201" fill="#333">位置 796</text>
+<text x="200" y="201" fill="#333">長さ 84</text>
+<rect x="20" y="208" width="330" height="22" fill="#ffe2e2" stroke="#333"/>
+<text x="30" y="223" font-family="monospace">head</text>
+<text x="90" y="223" fill="#333">位置 220</text>
+<text x="200" y="223" fill="#333">長さ 54</text>
+<rect x="20" y="230" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="245" font-family="monospace">hhea</text>
+<text x="90" y="245" fill="#333">位置 276</text>
+<text x="200" y="245" fill="#333">長さ 36</text>
+<rect x="20" y="252" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="267" font-family="monospace">hmtx</text>
+<text x="90" y="267" fill="#333">位置 440</text>
+<text x="200" y="267" fill="#333">長さ 16</text>
+<rect x="20" y="274" width="330" height="22" fill="#ffe2e2" stroke="#333"/>
+<text x="30" y="289" font-family="monospace">loca</text>
+<text x="90" y="289" fill="#333">位置 784</text>
+<text x="200" y="289" fill="#333">長さ 10</text>
+<rect x="20" y="296" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="311" font-family="monospace">maxp</text>
+<text x="90" y="311" fill="#333">位置 312</text>
+<text x="200" y="311" fill="#333">長さ 32</text>
+<rect x="20" y="318" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="333" font-family="monospace">name</text>
+<text x="90" y="333" fill="#333">位置 880</text>
+<text x="200" y="333" fill="#333">長さ 540</text>
+<rect x="20" y="340" width="330" height="22" fill="#e2f2ff" stroke="#333"/>
+<text x="30" y="355" font-family="monospace">post</text>
+<text x="90" y="355" fill="#333">位置 1420</text>
+<text x="200" y="355" fill="#333">長さ 42</text>
+<rect x="470" y="76" width="290" height="26" fill="#cfe3ff" stroke="#333"/><text x="480" y="93">オフセットテーブル (12 バイト)</text><text x="750" y="93" text-anchor="end" fill="#666" font-size="11">0</text>
+<rect x="470" y="102" width="290" height="34" fill="#fff6cc" stroke="#333"/><text x="480" y="123">テーブルディレクトリ (16 × 13 = 208 バイト)</text><text x="750" y="123" text-anchor="end" fill="#666" font-size="11">12</text>
+<rect x="470" y="136" width="290" height="24" fill="#ffe2e2" stroke="#333"/>
+<text x="480" y="152"><tspan font-family="monospace">head</tspan> (54 バイト)</text>
+<text x="750" y="152" text-anchor="end" fill="#666" font-size="11">220</text>
+<rect x="470" y="160" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="176"><tspan font-family="monospace">hhea</tspan> (36 バイト)</text>
+<text x="750" y="176" text-anchor="end" fill="#666" font-size="11">276</text>
+<rect x="470" y="184" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="200"><tspan font-family="monospace">maxp</tspan> (32 バイト)</text>
+<text x="750" y="200" text-anchor="end" fill="#666" font-size="11">312</text>
+<rect x="470" y="208" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="224"><tspan font-family="monospace">OS/2</tspan> (96 バイト)</text>
+<text x="750" y="224" text-anchor="end" fill="#666" font-size="11">344</text>
+<rect x="470" y="232" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="248"><tspan font-family="monospace">hmtx</tspan> (16 バイト)</text>
+<text x="750" y="248" text-anchor="end" fill="#666" font-size="11">440</text>
+<rect x="470" y="256" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="272"><tspan font-family="monospace">cmap</tspan> (322 バイト)</text>
+<text x="750" y="272" text-anchor="end" fill="#666" font-size="11">456</text>
+<rect x="470" y="280" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="296"><tspan font-family="monospace">cvt&#160;</tspan> (4 バイト)</text>
+<text x="750" y="296" text-anchor="end" fill="#666" font-size="11">780</text>
+<rect x="470" y="304" width="290" height="24" fill="#ffe2e2" stroke="#333"/>
+<text x="480" y="320"><tspan font-family="monospace">loca</tspan> (10 バイト)</text>
+<text x="750" y="320" text-anchor="end" fill="#666" font-size="11">784</text>
+<rect x="470" y="328" width="290" height="24" fill="#ffe2e2" stroke="#333"/>
+<text x="480" y="344"><tspan font-family="monospace">glyf</tspan> (84 バイト)</text>
+<text x="750" y="344" text-anchor="end" fill="#666" font-size="11">796</text>
+<rect x="470" y="352" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="368"><tspan font-family="monospace">name</tspan> (540 バイト)</text>
+<text x="750" y="368" text-anchor="end" fill="#666" font-size="11">880</text>
+<rect x="470" y="376" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="392"><tspan font-family="monospace">post</tspan> (42 バイト)</text>
+<text x="750" y="392" text-anchor="end" fill="#666" font-size="11">1420</text>
+<rect x="470" y="400" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="416"><tspan font-family="monospace">gasp</tspan> (8 バイト)</text>
+<text x="750" y="416" text-anchor="end" fill="#666" font-size="11">1464</text>
+<rect x="470" y="424" width="290" height="24" fill="#eef7ee" stroke="#333"/>
+<text x="480" y="440"><tspan font-family="monospace">FFTM</tspan> (28 バイト)</text>
+<text x="750" y="440" text-anchor="end" fill="#666" font-size="11">1472</text>
+<line x1="350" y1="197" x2="466" y2="340" stroke="#c33" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="350" y1="219" x2="466" y2="148" stroke="#c33" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="350" y1="285" x2="466" y2="316" stroke="#c33" stroke-width="1.5" marker-end="url(#ar)"/>
+<g stroke="#999" stroke-dasharray="4 3"><line x1="350" y1="76" x2="470" y2="102"/><line x1="350" y1="362" x2="470" y2="136"/></g>
+<text x="20" y="472" fill="#333">右の数字はファイルの先頭からの位置。ディレクトリはタグの昇順 (大文字が先) に並べる決まりだが、表の実体の並び順は決まっていない</text>
+<text x="20" y="492" fill="#333">表の始まりは 4 バイト境界にそろえ、すき間は 0 で埋める。赤い矢印は 3 つの例 (head、loca、glyf)</text>
+</svg>

@@ -10,6 +10,7 @@
 ### リンク
 
 - [GitHub リポジトリ](https://github.com/yoya/IO_TTF)
+- [Packagist (yoya/io_ttf)](https://packagist.org/packages/yoya/io_ttf)
 
 ---
 

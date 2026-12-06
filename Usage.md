@@ -3,7 +3,7 @@
 # 利用方
 
 メソッドとプロパティは [[機能|API]]、表の形は [[TrueType 形式|Format]] にあります。
-IO_TTF が読むのはテーブルディレクトリだけなので、表の中身は `offset` と `length` を使って自分で切り出します。下の例はどれも `tests/data/minimal.ttf` (テストで使う合成フォント) で動かした結果です。
+IO_TTF が解釈するのはテーブルディレクトリだけなので、表の中身は `offset` と `length` を使って自分で切り出します。下の例はどれも `tests/data/minimal.ttf` (テストで使う合成フォント) で動かした結果です。
 
 ## テーブルディレクトリを表示する
 
@@ -17,7 +17,30 @@ tag:head checkSum:523278241 offset:216 length:54
 tag:post checkSum:4288610354 offset:376 length:32
 ```
 
-数は 10 進です。`-f -` で標準入力から読みます。`-h`, `-v`, `-d` は受け付けますが、出力は変わりません。
+数は 10 進です。`-f -` で標準入力から読みます。`-v`, `-d` は受け付けますが、出力は変わりません。
+
+## バイト列を 16 進で見る (-h)
+
+`-h` を付けると、先頭にオフセットテーブルの行とその 12 バイト、各行の後にそのエントリの 16 バイトと、表の中身 (`table data:`) を出します。
+
+```
+% php sample/ttfdump.php -f tests/data/minimal.ttf -h
+OffsetTable: sfntVersion:0x00010000 numTables:10 searchRange:128 entrySelector:3 rangeShift:32
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000  00 01 00 00 00 0a 00 80  00 03 00 20                          
+tag:cmap checkSum:786470 offset:172 length:36
+(略)
+tag:cvt  checkSum:4288413796 offset:208 length:6
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000010                                       63 76 74 20              cvt 
+0x00000020  ff 9c 00 64 00 00 00 d0  00 00 00 06                 d        
+  table data:
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x000000d0  00 00 00 64 ff 9c                                    d  
+(略)
+```
+
+PHP からは `$ttf->dump(array('hexdump' => true))` で同じものが出ます。表の中身がファイルの外にはみ出しているときは、ある分だけを出します。
 
 ## 表をタグで引く
 
@@ -83,7 +106,44 @@ post ok
 
 `checkSum` は符号無しの整数で入るので (0x7FFFFFFF を超えても負にならない)、そのまま `===` で比べられます (64 ビットの PHP の場合)。
 
+## 表を書き換えて書き出す
+
+表の中身は `_tableData` に `_table` と同じキーで入っています。差し替えて `build()` すると、表の位置と長さを計算し直したフォントのバイト列が返ります。
+
+```php
+require_once 'IO/TTF.php';
+
+$ttf = new IO_TTF();
+$ttf->parse(file_get_contents('tests/data/minimal.ttf'));
+foreach ($ttf->_table as $i => $t) {
+    if ($t['tag'] === 'cvt ') {
+        $ttf->_tableData[$i] .= "\0\x10\0\x20";   // cvt に FWORD を 2 つ足す (6 -> 10 バイト)
+    }
+}
+file_put_contents('out.ttf', $ttf->build());
+```
+
+```
+% php sample/ttfdump.php -f out.ttf
+tag:cmap checkSum:786470 offset:172 length:36
+tag:cvt  checkSum:4288413796 offset:208 length:10
+tag:glyf checkSum:0 offset:220 length:0
+tag:head checkSum:523278241 offset:220 length:54
+(略)
+tag:post checkSum:4288610354 offset:380 length:32
+```
+
+cvt の後ろは 4 バイト境界まで 0 で埋め直されるので、後ろの表は 4 バイトずれます。`checkSum` と head の checkSumAdjustment は計算し直さないので、必要なら上の「チェックサムを確かめる」と同じ計算で直してください。表を消すときは `_table` から `unset()` します。
+
+何も変えずに書き出すと入力と同じバイト列になります。`sample/ttfrebuild.php` はこれをするだけのサンプルです。
+
+```
+% php sample/ttfrebuild.php -f tests/data/minimal.ttf > out.ttf
+% cmp tests/data/minimal.ttf out.ttf && echo same
+same
+```
+
 ## 注意
 
-- 同じオブジェクトで `parse()` を 2 回呼ぶと `_table` に追記されます。ファイルごとに `new IO_TTF()` してください。
+- 同じオブジェクトで `parse()` を 2 回呼ぶと `_table` に追記されます (その後の `build()` と `-h` のダンプは正しくなりません)。ファイルごとに `new IO_TTF()` してください。
 - データが途中で切れていると `parse()` は `IO_Bit_Exception` を投げます。`.ttc` や WOFF は例外にならず誤った結果になるので、先頭 4 バイト (`"\0\1\0\0"`, `"true"`, `"OTTO"`) を自分で確かめてから渡すのが安全です。

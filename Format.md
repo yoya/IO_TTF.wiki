@@ -165,9 +165,9 @@ sfnt のテーブルは 4 文字タグで区別され、テーブルディレク
 | 命名・互換 | name, OS/2, post | name はファミリ名など、OS/2 は重量・幅・文字範囲・メトリクス等、post は PostScript 名や斜体など |
 | TrueType hinting | cvt , fpgm, prep, gasp | control value、フォント関数、サイズごとの準備処理、グリッドフィッティング動作を定義する補助表 |
 | OpenType レイアウト | GSUB, GPOS, GDEF, BASE, JSTF | 字形置換、位置調整、グリフ分類、基線、ジャスティフィケーション等。合字やカーニングは cmap/glyf だけでは完結しない |
-| CFF アウトライン | CFF または CFF2 | OTTO sfntVersion で使われる輪郭形式。TrueType の loca/glyf と異なる表現 |
+| CFF アウトライン | CFF  (4 文字タグ CFF + 末尾空白) または CFF2 | OTTO sfntVersion で使われる輪郭形式。TrueType の loca/glyf と異なる表現 |
 | 可変フォント | fvar, avar, gvar, HVAR, MVAR, STAT | 軸・インスタンス、軸座標変換、グリフ形状差分、メトリクス差分、軸の表示名を定義 |
-| カラーグリフ | COLR/CPAL, CBDT/CBLC, sbix, SVG | グリフを色レイヤー、ビットマップ、SVG 等で表す拡張群。基本の glyf だけでは描画情報を表しきれない |
+| カラーグリフ | COLR/CPAL, CBDT/CBLC, sbix, SVG  (末尾空白付きの 4 文字タグ) | グリフを色レイヤー、ビットマップ、SVG 等で表す拡張群。基本の glyf だけでは描画情報を表しきれない |
 
 文字表示では cmap が glyph ID を決め、アウトライン表とメトリクス表が形と送り幅を供給し、GSUB/GPOS が文脈に応じた置換・位置調整を加えます。フォントのタグ一覧は実装拡張でも増えるため、この表は標準テーブルの主要群を示すもので、未知タグを不正とみなす一覧ではありません。
 

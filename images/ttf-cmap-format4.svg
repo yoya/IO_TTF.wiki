@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" font-family="sans-serif" font-size="12">
+  <rect width="780" height="360" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">cmap 表と形式 4 のサブテーブル (tests/data/minimal.ttf、位置 0xac から 36 バイト)</text>
+  <text x="20" y="46" fill="#666" font-size="11">数字は cmap 表の先頭からのバイト位置。区間が 0xFFFF の 1 つだけの、最小の形式 4</text>
+  <g stroke="#333">
+    <rect x="20" y="62" width="76" height="50" fill="#ffe2e2"/>
+    <rect x="96" y="62" width="76" height="50" fill="#ffe2e2"/>
+    <rect x="172" y="62" width="76" height="50" fill="#e2f2ff"/>
+    <rect x="248" y="62" width="76" height="50" fill="#e2f2ff"/>
+    <rect x="324" y="62" width="152" height="50" fill="#e2f2ff"/>
+    <rect x="20" y="170" width="76" height="50" fill="#eef7ee"/>
+    <rect x="96" y="170" width="76" height="50" fill="#eef7ee"/>
+    <rect x="172" y="170" width="76" height="50" fill="#eef7ee"/>
+    <rect x="248" y="170" width="76" height="50" fill="#eeeeee"/>
+    <rect x="324" y="170" width="76" height="50" fill="#eeeeee"/>
+    <rect x="400" y="170" width="76" height="50" fill="#eeeeee"/>
+    <rect x="476" y="170" width="76" height="50" fill="#fff4d6"/>
+    <rect x="552" y="170" width="76" height="50" fill="#eeeeee"/>
+    <rect x="628" y="170" width="76" height="50" fill="#fff4d6"/>
+    <rect x="20" y="250" width="76" height="50" fill="#eadcff"/>
+    <rect x="96" y="250" width="76" height="50" fill="#eadcff"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-size="11">
+    <text x="58" y="82">version</text><text x="58" y="100" font-family="monospace">00 00</text>
+    <text x="134" y="82">numTables</text><text x="134" y="100" font-family="monospace">00 01</text>
+    <text x="210" y="82">platformID</text><text x="210" y="100" font-family="monospace">00 03</text>
+    <text x="286" y="82">encodingID</text><text x="286" y="100" font-family="monospace">00 01</text>
+    <text x="400" y="82">subtableOffset</text><text x="400" y="100" font-family="monospace">00 00 00 0c</text>
+    <text x="58" y="190">format</text><text x="58" y="208" font-family="monospace">00 04</text>
+    <text x="134" y="190">length</text><text x="134" y="208" font-family="monospace">00 18</text>
+    <text x="210" y="190">language</text><text x="210" y="208" font-family="monospace">00 00</text>
+    <text x="286" y="190">segCountX2</text><text x="286" y="208" font-family="monospace">00 02</text>
+    <text x="362" y="190">searchRange</text><text x="362" y="208" font-family="monospace">00 02</text>
+    <text x="438" y="186" font-size="10">entrySelector</text><text x="438" y="200" font-size="10">rangeShift</text><text x="438" y="214" font-family="monospace">00 00 00 00</text>
+    <text x="514" y="190">endCode[0]</text><text x="514" y="208" font-family="monospace">ff ff</text>
+    <text x="590" y="190">reservedPad</text><text x="590" y="208" font-family="monospace">00 00</text>
+    <text x="666" y="190">startCode[0]</text><text x="666" y="208" font-family="monospace">ff ff</text>
+    <text x="58" y="270">idDelta[0]</text><text x="58" y="288" font-family="monospace">00 01</text>
+    <text x="134" y="266" font-size="10">idRange</text><text x="134" y="278" font-size="10">Offset[0]</text><text x="134" y="292" font-family="monospace">00 00</text>
+  </g>
+  <g fill="#666" font-size="11">
+    <text x="20" y="128">0</text><text x="96" y="128">2</text><text x="172" y="128">4</text><text x="248" y="128">6</text><text x="324" y="128">8</text>
+    <text x="20" y="236">12</text><text x="96" y="236">14</text><text x="172" y="236">16</text><text x="248" y="236">18</text><text x="324" y="236">20</text>
+    <text x="400" y="236">22</text><text x="476" y="236">26</text><text x="552" y="236">28</text><text x="628" y="236">30</text>
+    <text x="20" y="316">32</text><text x="96" y="316">34</text>
+  </g>
+  <path d="M400 112 L400 140 L58 140 L58 170" fill="none" stroke="#c33" stroke-width="1.5"/>
+  <text x="420" y="138" fill="#c33" font-size="11">(3, 1) は Windows の Unicode BMP。12 は cmap の先頭から</text>
+  <g fill="#333" font-size="11">
+    <text x="200" y="268">U+FFFF は区間 [0xFFFF, 0xFFFF] に入り、idRangeOffset が 0 なので</text>
+    <text x="200" y="284">グリフ番号 = (0xFFFF + idDelta 1) mod 65536 = 0 (.notdef)</text>
+    <text x="200" y="300">最後の区間は endCode = startCode = 0xFFFF が必須 (探索の番兵)</text>
+  </g>
+</svg>

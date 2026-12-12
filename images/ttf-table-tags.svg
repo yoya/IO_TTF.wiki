@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" font-family="sans-serif" font-size="12">
+  <rect width="780" height="520" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">表のタグの分類 (OpenType 1.9.1 の 50 種と Apple だけの 24 種)</text>
+  <text x="20" y="46" fill="#666" font-size="11">タグは 4 バイトの ASCII。末尾の空白も名前の一部 (cvt␣ CFF␣ SVG␣)。IO_TTF はどのタグでも中身を解釈しない</text>
+  <g stroke="#333">
+    <rect x="20" y="60" width="360" height="70" fill="#ffe2e2"/>
+    <rect x="400" y="60" width="360" height="70" fill="#e2f2ff"/>
+    <rect x="20" y="145" width="360" height="70" fill="#e2f2ff"/>
+    <rect x="400" y="145" width="360" height="70" fill="#eef7ee"/>
+    <rect x="20" y="230" width="360" height="70" fill="#fff4d6"/>
+    <rect x="400" y="230" width="360" height="70" fill="#eadcff"/>
+    <rect x="20" y="315" width="360" height="70" fill="#fde8f3"/>
+    <rect x="400" y="315" width="360" height="70" fill="#eeeeee"/>
+    <rect x="20" y="400" width="740" height="100" fill="#f3f3f3" stroke-dasharray="5 3"/>
+  </g>
+  <g fill="#222" font-weight="bold">
+    <text x="30" y="80">必須 (8)</text>
+    <text x="410" y="80">TrueType の輪郭 (6)</text>
+    <text x="30" y="165">CFF の輪郭 (3)</text>
+    <text x="410" y="165">高度な組版 OpenType Layout (6)</text>
+    <text x="30" y="250">可変フォント (8)</text>
+    <text x="410" y="250">ビットマップ・カラー (9)</text>
+    <text x="30" y="335">そのほか (10)</text>
+    <text x="410" y="335">sfnt の外側の入れ物</text>
+    <text x="30" y="420">Apple の TrueType Reference Manual だけにある表 (24)</text>
+  </g>
+  <g fill="#222" font-family="monospace" font-size="13">
+    <text x="30" y="102">cmap head hhea hmtx maxp</text>
+    <text x="30" y="120">name OS/2 post</text>
+    <text x="410" y="102">glyf loca cvt␣ fpgm prep gasp</text>
+    <text x="410" y="120" font-family="sans-serif" font-size="11" fill="#555">cvt␣ fpgm prep gasp は省略できる</text>
+    <text x="30" y="187">CFF␣ CFF2 VORG</text>
+    <text x="30" y="205" font-family="sans-serif" font-size="11" fill="#555">sfntVersion は OTTO。maxp は版 0.5</text>
+    <text x="410" y="187">GSUB GPOS GDEF BASE JSTF MATH</text>
+    <text x="30" y="272">fvar avar gvar cvar HVAR</text>
+    <text x="30" y="290">VVAR MVAR STAT</text>
+    <text x="410" y="272">EBDT EBLC EBSC CBDT CBLC</text>
+    <text x="410" y="290">sbix SVG␣ COLR CPAL</text>
+    <text x="30" y="357">DSIG hdmx kern LTSH MERG</text>
+    <text x="30" y="375">meta PCLT VDMX vhea vmtx</text>
+    <text x="410" y="357">ttcf (TTC/OTC) wOFF wOF2</text>
+    <text x="410" y="375" font-family="sans-serif" font-size="11" fill="#555">先頭 4 バイトで見分ける。中に sfnt が入る</text>
+    <text x="30" y="442">acnt ankr bdat bhed bloc bsln fdsc feat fmtx fond gcid hvgl</text>
+    <text x="30" y="462">hvpm just kerx lcar ltag mort morx opbd prop trak xref Zapf</text>
+    <text x="30" y="486" font-family="sans-serif" font-size="11" fill="#555">小文字だけのタグは Apple の予約。hvgl と hvpm は sfnt の中でも例外的にリトルエンディアン</text>
+  </g>
+</svg>

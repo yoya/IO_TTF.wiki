@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="sans-serif" font-size="12">
+  <rect width="780" height="400" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">glyf 表のフラグのビット配置</text>
+  <text x="20" y="46" fill="#666" font-size="11">左が最上位ビット。灰色は予約ビット (0 にする)。点の座標は前の点からの差分で持つ</text>
+  <text x="20" y="74" font-weight="bold" fill="#333">単純グリフの点のフラグ (uint8、点ごとに 1 つ。REPEAT_FLAG で圧縮)</text>
+  <g stroke="#333">
+    <rect x="20" y="84" width="92" height="56" fill="#eeeeee"/>
+    <rect x="112" y="84" width="92" height="56" fill="#eadcff"/>
+    <rect x="204" y="84" width="92" height="56" fill="#e2f2ff"/>
+    <rect x="296" y="84" width="92" height="56" fill="#e2f2ff"/>
+    <rect x="388" y="84" width="92" height="56" fill="#fff4d6"/>
+    <rect x="480" y="84" width="92" height="56" fill="#e2f2ff"/>
+    <rect x="572" y="84" width="92" height="56" fill="#e2f2ff"/>
+    <rect x="664" y="84" width="92" height="56" fill="#ffe2e2"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-size="11">
+    <text x="66" y="106">予約</text><text x="66" y="124" font-family="monospace">0x80</text>
+    <text x="158" y="106">OVERLAP_</text><text x="158" y="120">SIMPLE</text><text x="158" y="134" font-family="monospace">0x40</text>
+    <text x="250" y="106" font-size="9.5">Y_IS_SAME_OR_</text><text x="250" y="120" font-size="9.5">POSITIVE_Y_…</text><text x="250" y="134" font-family="monospace">0x20</text>
+    <text x="342" y="106" font-size="9.5">X_IS_SAME_OR_</text><text x="342" y="120" font-size="9.5">POSITIVE_X_…</text><text x="342" y="134" font-family="monospace">0x10</text>
+    <text x="434" y="106">REPEAT_</text><text x="434" y="120">FLAG</text><text x="434" y="134" font-family="monospace">0x08</text>
+    <text x="526" y="106">Y_SHORT_</text><text x="526" y="120">VECTOR</text><text x="526" y="134" font-family="monospace">0x04</text>
+    <text x="618" y="106">X_SHORT_</text><text x="618" y="120">VECTOR</text><text x="618" y="134" font-family="monospace">0x02</text>
+    <text x="710" y="106">ON_CURVE_</text><text x="710" y="120">POINT</text><text x="710" y="134" font-family="monospace">0x01</text>
+  </g>
+  <g fill="#444" font-size="11">
+    <text x="20" y="160">X_SHORT_VECTOR が 1: x は 1 バイト。0x10 は符号 (1 で正)</text>
+    <text x="20" y="176">X_SHORT_VECTOR が 0: 0x10 が 1 なら前の点と同じ x (座標を持たない)、0 なら x は符号付き 2 バイト。y も同じ</text>
+    <text x="20" y="192">REPEAT_FLAG が 1: 次の 1 バイトが「このフラグをあと何回くり返すか」</text>
+  </g>
+  <text x="20" y="226" font-weight="bold" fill="#333">複合グリフの部品のフラグ (uint16、部品ごとに 1 つ)</text>
+  <g stroke="#333">
+    <rect x="20" y="236" width="138" height="56" fill="#eeeeee"/>
+    <rect x="158" y="236" width="46" height="56" fill="#fff4d6"/>
+    <rect x="204" y="236" width="46" height="56" fill="#fff4d6"/>
+    <rect x="250" y="236" width="46" height="56" fill="#eadcff"/>
+    <rect x="296" y="236" width="46" height="56" fill="#eef7ee"/>
+    <rect x="342" y="236" width="46" height="56" fill="#eef7ee"/>
+    <rect x="388" y="236" width="46" height="56" fill="#e2f2ff"/>
+    <rect x="434" y="236" width="46" height="56" fill="#e2f2ff"/>
+    <rect x="480" y="236" width="46" height="56" fill="#ffe2e2"/>
+    <rect x="526" y="236" width="46" height="56" fill="#eeeeee"/>
+    <rect x="572" y="236" width="46" height="56" fill="#e2f2ff"/>
+    <rect x="618" y="236" width="46" height="56" fill="#fff4d6"/>
+    <rect x="664" y="236" width="46" height="56" fill="#fff4d6"/>
+    <rect x="710" y="236" width="46" height="56" fill="#fff4d6"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-family="monospace" font-size="11">
+    <text x="89" y="260" font-family="sans-serif">予約 15〜13</text><text x="89" y="278">0xE000</text>
+    <text x="181" y="268">1000</text><text x="227" y="268">0800</text><text x="273" y="268">0400</text>
+    <text x="319" y="268">0200</text><text x="365" y="268">0100</text><text x="411" y="268">0080</text>
+    <text x="457" y="268">0040</text><text x="503" y="268">0020</text><text x="549" y="268">0010</text>
+    <text x="595" y="268">0008</text><text x="641" y="268">0004</text><text x="687" y="268">0002</text>
+    <text x="733" y="268">0001</text>
+  </g>
+  <g fill="#333" font-size="11">
+    <text x="20" y="314">0x0001 ARG_1_AND_2_ARE_WORDS: 引数が 2 バイト</text>
+    <text x="20" y="330">0x0002 ARGS_ARE_XY_VALUES: 引数はずらす量 (0 なら点番号)</text>
+    <text x="20" y="346">0x0004 ROUND_XY_TO_GRID</text>
+    <text x="20" y="362">0x0008 / 0x0040 / 0x0080: 拡大率 (1 つ / x と y 別 / 2×2 行列)</text>
+    <text x="20" y="378">0x0010 予約</text>
+    <text x="440" y="314">0x0020 MORE_COMPONENTS: 次の部品が続く</text>
+    <text x="440" y="330">0x0100 WE_HAVE_INSTRUCTIONS</text>
+    <text x="440" y="346">0x0200 USE_MY_METRICS / 0x0400 OVERLAP_COMPOUND</text>
+    <text x="440" y="362">0x0800 SCALED_ / 0x1000 UNSCALED_COMPONENT_OFFSET</text>
+  </g>
+</svg>

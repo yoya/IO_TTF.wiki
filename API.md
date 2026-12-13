@@ -15,7 +15,7 @@
 
 | メソッド | 内容 |
 |---|---|
-| `parse($ttfdata, $opts = array())` | フォントのデータを読み、テーブルディレクトリを `_table` に追記する。戻り値は無い。`$opts` は使わない。データが途中で切れていると `IO_Bit_Exception` |
+| `parse($ttfdata, $opts = array())` | フォントのデータを読み、テーブルディレクトリを `_table` に入れる (前の `parse()` の結果は消す)。戻り値は無い。`$opts` は使わない。データが途中で切れていると `IO_Bit_Exception` |
 | `dump($opts = array())` | `_table` を 1 行に 1 つ `tag:<タグ> checkSum:<10 進> offset:<10 進> length:<10 進>` の形で標準出力に出す。`$opts['hexdump']` が真なら、先頭に `OffsetTable:` の行とその 12 バイト、各行の後にエントリの 16 バイトと表の中身 (`table data:`) の 16 進ダンプを添える |
 | `build($opts = array())` | フォントのバイト列を返す (下の「build の流れ」)。表が入力の外にはみ出している、またはほかの表と重なっていると `IO_Bit_Exception` |
 
@@ -67,5 +67,4 @@ flowchart TD
 - `checkSum` は読むだけで、検証も、build での計算し直しもしません。表を変えて build すると `checkSum` と head の checkSumAdjustment が合わなくなります。
 - 表を追加して build することはできません (`_table` から消すことはできます)。searchRange などは表の数を変えても計算し直しません。`offset` と `length` がファイルの中に収まっているかも確かめません。
 - sfnt version は確かめません。TrueType Collection (`ttcf`) と WOFF・WOFF2 (`wOFF`, `wOF2`) は、エラーにならずに誤ったテーブルディレクトリを返します。
-- 同じオブジェクトで `parse()` を 2 回呼ぶと、`_table` に追記されます。その後の `build()` と 16 進ダンプは正しくありません。
 - `sample/ttfdump.php` の `-v`, `-d` は受け付けますが、出力に影響しません。
